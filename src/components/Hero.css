@@ -7,6 +7,15 @@
     overflow: hidden;
 }
 
+@media (max-width: 768px) {
+    .hero {
+        min-height: auto;
+        padding-bottom: 80px;
+        overflow: visible;
+    }
+}
+
+
 .hero-content {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
