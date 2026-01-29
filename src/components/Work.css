@@ -1,0 +1,82 @@
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.case-study-card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.case-study-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.case-header {
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.case-category {
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.case-title {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.case-body {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex-grow: 1;
+}
+
+.case-row {
+    position: relative;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border-color);
+}
+
+.case-row.highlight {
+    border-left-color: var(--success-color);
+    background: rgba(16, 185, 129, 0.03);
+    margin: -0.5rem -0.5rem -0.5rem 0.5rem;
+    /* Slight expansion for highlight bg */
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border-radius: 0 4px 4px 0;
+}
+
+.case-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+}
+
+.case-row p {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.case-row.highlight p {
+    color: var(--success-color);
+    font-weight: 500;
+}

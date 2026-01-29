@@ -1,0 +1,89 @@
+.systems-section {
+    background: radial-gradient(circle at center, rgba(16, 185, 129, 0.05), transparent 70%);
+}
+
+.systems-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.system-flow {
+    padding: 2.5rem;
+    position: relative;
+    overflow-x: auto;
+}
+
+.flow-title {
+    margin-bottom: 2rem;
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.flow-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 600px;
+    /* Ensure horizontal scroll on small mobile */
+    margin-bottom: 2rem;
+}
+
+.node {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    min-width: 140px;
+    position: relative;
+    border: 1px solid var(--border-color);
+    background: var(--surface-color);
+}
+
+.node.start {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+}
+
+.node.process {
+    border-color: var(--border-color);
+}
+
+.node.decision {
+    border-color: var(--accent-color);
+    border-style: dashed;
+}
+
+.node.end {
+    border-color: var(--success-color);
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+}
+
+.connector {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.flow-outcome {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--success-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: rgba(16, 185, 129, 0.05);
+    padding: 0.75rem 1rem;
+    border-radius: 50px;
+    float: right;
+}
+
+@media (max-width: 768px) {
+    .system-flow {
+        padding: 1.5rem;
+    }
+}
