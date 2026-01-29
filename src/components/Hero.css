@@ -3,14 +3,16 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 80px;
+    padding-top: 96px;
+    /* navbar safety */
     overflow: hidden;
 }
 
 @media (max-width: 768px) {
     .hero {
         min-height: auto;
-        padding-bottom: 80px;
+        padding-top: 72px;
+        padding-bottom: 48px;
         overflow: visible;
     }
 }
@@ -224,5 +226,17 @@
         height: auto;
         max-height: 300px;
         object-fit: contain;
+    }
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .hero-image img {
+        max-height: 240px;
+        margin: 0 auto;
     }
 }
