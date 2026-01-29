@@ -47,21 +47,8 @@ const Hero = () => {
                 >
                     {/* USER: Replace the src below with your actual photo path, e.g., /assets/your-photo.jpg */}
                     <div className="founder-card">
-                        <div className=".img-wrapper {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.img-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* THIS IS THE KEY */
-}
-">
-                            <img src={Founder} alt="NEODIGITAL Founder" />
+                        <div className="img-wrapper">
+                            <img src={Founder} alt="NEODIGITAL Founder" className="founder-img" />
                         </div>
                         <div className="founder-badge">
                             <span className="name">NEODIGITAL</span>

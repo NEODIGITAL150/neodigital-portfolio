@@ -13,7 +13,7 @@
         min-height: auto;
         padding-top: 72px;
         padding-bottom: 48px;
-        overflow: visible;
+        overflow: hidden;
     }
 }
 
@@ -111,45 +111,52 @@
     max-width: 450px;
 }
 
-.imge-wrapper {
+.img-wrapper {
     border-radius: 24px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    /* Removed border and shadow from wrapper to let image stand alone if needed, but keeping for now */
+    /* border: 1px solid rgba(255, 255, 255, 0.1); */
+    /* box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); */
+    /* User wants separation. Let's keep the wrapper simple */
     position: relative;
 }
 
-.imge-wrapper::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(5, 5, 5, 0.8), transparent 40%);
+.img-wrapper::after {
+    /* Gradient removed as badge is no longer overlaying */
+    display: none;
 }
 
 .founder-img {
     width: 100%;
     height: auto;
     display: block;
-    filter: grayscale(20%) contrast(1.1);
-    /* Slight stylish filter */
+    filter: grayscale(0%) contrast(1.1);
+    /* Removed grayscale to make logo pop */
     transition: filter 0.5s ease;
 }
 
 .founder-card:hover .founder-img {
-    filter: grayscale(0%) contrast(1);
+    filter: contrast(1.2);
 }
 
 .founder-badge {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    right: 20px;
-    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    /* changed from absolute */
+    margin-top: 0.5rem;
+    /* Reduced gap as requested */
+    width: 100%;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 1rem;
     border-radius: 16px;
     z-index: 2;
+    /* Ensure it behaves like a block below the image */
+    display: block;
+    bottom: auto;
+    left: auto;
+    right: auto;
 }
 
 .founder-badge .name {
@@ -192,40 +199,96 @@
 
 /* ===== MOBILE FIX (Hero alignment) ===== */
 @media (max-width: 768px) {
+    .hero {
+        min-height: auto;
+        padding-top: 80px;
+        padding-bottom: 60px;
+        overflow: hidden;
+    }
+
     .hero-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3rem;
+        width: 100%;
+        max-width: 100vw;
+        padding: 0 1.5rem;
+        /* Balanced padding */
     }
 
     .hero-text {
+        width: 100%;
         max-width: 100%;
         margin: 0 auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .headline {
+        font-size: 2.5rem;
+        width: 100%;
+    }
+
+    .subheadline {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1rem;
     }
 
     .cta-group {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+        max-width: 320px;
+        /* Uniform button width */
+        justify-content: center;
     }
 
     .hero-visual {
         display: flex;
         justify-content: center;
         width: 100%;
+        position: relative;
+        min-width: 0;
     }
 
     .founder-card {
-        max-width: 360px;
+        width: 100%;
+        max-width: 320px;
         margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        /* Stack image and badge */
+        align-items: center;
     }
 
     .img-wrapper img {
         width: 100%;
         height: auto;
-        max-height: 300px;
+        max-height: 350px;
         object-fit: contain;
+    }
+
+    .founder-badge {
+        margin-top: 0.5rem;
+        /* Reduced from 1rem for tighter fit */
+        width: 100%;
+        position: relative;
+        /* Double confirmation */
+        bottom: auto;
+        left: auto;
+        right: auto;
     }
 }
 
